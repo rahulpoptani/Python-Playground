@@ -61,31 +61,18 @@ class MinStack:
 
 
 ms = MinStack()
-
 ms.printStack()
-
 for x in range(10, 5, -1):
     ms.push(x)
-
 ms.printStack()
-
 print(ms.getMin())
-
 print(f'Pop Element: {ms.pop()}')
-
 ms.printStack()
-
 print(ms.getMin())
-
 print(f'Pop Element: {ms.pop()}')
-
 ms.printStack()
-
 print(ms.getMin())
-
 print(f'Add Element 4: {ms.push(4)}')
-
 ms.printStack()
-
 print(ms.getMin())
 

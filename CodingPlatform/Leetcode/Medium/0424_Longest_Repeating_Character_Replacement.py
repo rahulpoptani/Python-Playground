@@ -15,7 +15,7 @@ The substring "BBBB" has the longest repeating letters, which is 4.
 There may exists other ways to achieve this answer too.
 '''
 
-from Common.Tags import STRING, HASHMAP, SLIDING_WINDOW
+from Common.Tags import STRING, HASHMAP, SLIDING_WINDOW, BLIND75
 
 def characterReplacement(s: str, k: int) -> int:
     count = {}
