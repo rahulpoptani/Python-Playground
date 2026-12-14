@@ -26,7 +26,7 @@ def groupAnagrams(strs: List[str]) -> List[List[str]]:
     groups = defaultdict(list)
         
     for s in strs:
-        key = tuple(sorted(s))
+        key = "".join(sorted(s))    # because list is not hashable (can't be a key in a dictionary), we need to convert it to a string or tuple
         groups[key].append(s)
         
     return list(groups.values())

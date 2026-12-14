@@ -63,16 +63,15 @@ class LRUCache:
             self._remove(lru_node)
             del self.map[lru_node.key]
 
-    def _remove(self, node):
-        node.prev.next = node.next
-        node.next.prev = node.prev
-
     def _insert_at_head(self, node):
         node.next = self.head.next
         node.prev = self.head
         self.head.next.prev = node
         self.head.next = node
 
+    def _remove(self, node):
+            node.prev.next = node.next
+            node.next.prev = node.prev
 
 # test cases
 lRUCache = LRUCache(2)

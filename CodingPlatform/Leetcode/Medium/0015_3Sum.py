@@ -24,7 +24,7 @@ Output: [[0,0,0]]
 Explanation: The only possible triplet sums up to 0.
 
 '''
-from Common.Tags import ARRAY, TWO_POINTER
+from Common.Tags import ARRAY, TWO_POINTER, BLIND75
 from typing import List
 
 def threeSum(nums: List[int]) -> List[List[int]]:

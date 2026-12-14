@@ -22,29 +22,35 @@ Output: true
 from typing import List
 from Common.Tags import MATRIX, BACKTRACKING
 
-def exist(board: List[List[str]], word: str) -> bool:
-    ROWS, COLS = len(board), len(board[0])
-    path = set()
+def exist(board, word):
+    rows, cols = len(board), len(board[0])
 
-    def dfs(r, c, i):
-        if i == len(word): return True
+    for sr in range(rows):
+        for sc in range(cols):
+            if board[sr][sc] != word[0]:
+                continue
 
-        if (r < 0 or c < 0 or r >= ROWS or c >= COLS or word[i] != board[r][c] or (r,c) in path): return False
+            seen = {(sr, sc)}                 # dedicated set for this path
+            stack = [(sr, sc, 0, seen)]
 
-        path.add((r, c))
-        res = (dfs(r+1, c, i+1) or
-               dfs(r-1, c, i+1) or
-               dfs(r, c+1, i+1) or
-               dfs(r, c-1, i+1))
-        path.remove((r,c))
-        return res
-    
-    for r in range(ROWS):
-        for c in range(COLS):
-            if dfs(r, c, 0): return True
-    
+            while stack:
+                r, c, i, seen = stack.pop()
+
+                if i == len(word) - 1:
+                    return True
+
+                for nr, nc in [(r-1, c), (r+1, c), (r, c-1), (r, c+1)]:
+                    if not (0 <= nr < rows and 0 <= nc < cols):
+                        continue              # off the board
+                    if (nr, nc) in seen:
+                        continue              # already used on this path
+                    if board[nr][nc] != word[i+1]:
+                        continue              # wrong letter
+
+                    new_seen = seen | {(nr, nc)}   # a new copy
+                    stack.append((nr, nc, i+1, new_seen))
+
     return False
-
 
 print(exist(board = [["A","B","C","E"],["S","F","C","S"],["A","D","E","E"]], word = "ABCCED"))
 print(exist(board = [["A","B","C","E"],["S","F","C","S"],["A","D","E","E"]], word = "SEE"))

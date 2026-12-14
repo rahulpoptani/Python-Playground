@@ -24,7 +24,7 @@ Input: s = "([])"
 Output: true
 '''
 
-from Common.Tags import STACK
+from Common.Tags import STACK, BLIND75
 
 def isValid(s: str) -> bool:
     stack = []

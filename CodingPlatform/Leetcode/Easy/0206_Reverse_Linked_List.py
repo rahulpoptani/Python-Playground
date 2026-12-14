@@ -13,7 +13,7 @@ Example 3:
 Input: head = []
 Output: []
 '''
-from Common.Tags import LINKED_LIST
+from Common.Tags import LINKED_LIST, BLIND75
 from typing import Optional
 
 class ListNode:
